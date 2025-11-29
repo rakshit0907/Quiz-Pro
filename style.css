@@ -1,0 +1,76 @@
+:root{
+  --nav-h:72px;
+  --accent:#00ffff;
+  --glow:#0ff;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --card-max:980px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Inter",sans-serif;
+  padding-top:var(--nav-h);
+  background: linear-gradient(135deg,#0a0a0f 0%,#101020 100%);
+  color:#eef5ff;
+  min-height:100vh;
+}
+
+.container{max-width:1400px;margin:0 auto;padding:20px;width:100%}
+
+.nav{
+  height:var(--nav-h);
+  position:fixed;top:0;left:0;width:100%;z-index:1200;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+.nav-inner{width:100%;max-width:1400px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.brand{font-weight:700;font-size:18px;color:var(--accent)}
+.nav-links{display:flex;gap:16px;align-items:center}
+.nav-links a,.btn-link{color:#eaf6ff;text-decoration:none;cursor:pointer;font-size:14px}
+.btn-link{background:none;border:1px solid rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px}
+
+.hero{padding:30px 0;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.hero-title{font-size:42px;line-height:1.02;margin-bottom:10px;color:#0ff;text-shadow:0 0 8px #0ff}
+.hero-sub{color:#c9d7ee;max-width:520px}
+
+.btn{padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:600;transition:transform .16s ease, box-shadow .16s ease}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#00b4ff);color:#05101a;box-shadow:0 0 12px var(--glow)}
+.btn.ghost{background:rgba(255,255,255,0.03);color:#e8f4ff;border:1px solid rgba(255,255,255,0.03)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 20px var(--glow)}
+
+.glass-card{background:var(--glass);backdrop-filter:blur(10px);border-radius:14px;border:1px solid var(--glass-border);padding:18px}
+.section{width:100%;padding:28px 20px;display:flex;justify-content:center}
+
+.categories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category-card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);cursor:pointer;transition:transform .16s ease, box-shadow .16s ease}
+.category-card img{width:44px;height:44px;margin-bottom:8px}
+.category-card span{font-weight:700;color:#0ff;text-shadow:0 0 6px #0ff}
+.category-card:hover{transform:translateY(-8px);box-shadow:0 0 20px #0ff}
+
+.controls-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+.controls-grid label{font-size:13px;color:#d8e9ff;display:flex;flex-direction:column}
+.controls-grid select,.controls-grid input{margin-top:8px;padding:10px;border-radius:10px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.04);color:#fff}
+
+.quiz-card{width:100%;max-width:var(--card-max);border-radius:12px;box-shadow:0 0 28px #0ff}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress-bar{width:100%;height:12px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#00ffff,#0ff);transition:width .45s ease}
+.options-grid{margin-top:18px;display:grid;gap:12px}
+.option-btn{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer;text-align:left;transition:transform .12s ease, background .12s ease}
+.option-btn:hover{transform:translateY(-6px);background:rgba(0,255,255,0.03)}
+.option-correct{background:linear-gradient(90deg,#00ff99,#00cc88)!important;color:#000!important;border:1px solid #0f9b68!important}
+.option-wrong{background:linear-gradient(90deg,#ff6666,#ff4444)!important;color:#220000!important;border:1px solid #ff0000!important}
+
+.leaderboard-list{list-style:none;padding-left:0;margin-top:12px}
+.leaderboard-list li{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);margin-bottom:8px;color:#0ff}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:2000}
+.hidden{display:none!important}
+
+@media (max-width:1000px){.hero-inner{grid-template-columns:1fr}.controls-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.controls-grid{grid-template-columns:1fr}.categories-grid{grid-template-columns:repeat(2,1fr)}.btn-row{flex-direction:column}}

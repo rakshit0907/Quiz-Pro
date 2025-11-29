@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuizPro — Neon Dark Quiz</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-mode">
+
+  <!-- NAVBAR -->
+  <header id="siteNav" class="nav glass-nav">
+    <div class="nav-inner container">
+      <div class="brand">Quiz<span class="accent">Pro</span></div>
+      <nav class="nav-links">
+        <a id="navHome" href="#" data-action="home">Home</a>
+        <a id="navStart" href="#" data-action="start">Categories</a>
+        <a id="navLeaderboard" href="#" data-action="leaderboard">Leaderboard</a>
+        <button id="navAuthBtn" class="btn-link">Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section id="hero" class="hero full-section">
+    <div class="hero-inner container">
+      <div class="hero-left">
+        <h1 class="hero-title">Practice. Learn. Shine.</h1>
+        <p class="hero-sub">A modern quiz app with category themes, timer, leaderboard, explanations and responsive dark UI. No server — all runs in your browser.</p>
+
+        <div class="hero-ctas">
+          <button id="ctaGetStarted" class="btn primary">Get Started</button>
+          <button id="ctaHow" class="btn ghost">How it works</button>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong id="heroXP">0</strong><span>XP</span></div>
+          <div><strong id="heroLevel">0</strong><span>Level</span></div>
+          <div><strong id="heroBest">0</strong><span>Best</span></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div id="categoryCards" class="categories-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS MODAL -->
+  <div id="howModal" class="modal hidden">
+    <div class="modal-card glass-card">
+      <h3>How it works</h3>
+      <p class="muted">Login (optional) → Pick a category → Choose number of questions → Start → Score is saved locally.</p>
+      <div class="btn-row">
+        <button id="closeHow" class="btn primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP MAIN -->
+  <main id="app" class="container">
+
+    <!-- LOGIN -->
+    <section id="loginScreen" class="section center-section hidden">
+      <div class="glass-card auth-card">
+        <h2>Sign in (local)</h2>
+        <p class="muted">Enter name to save scores locally (optional you can skip).</p>
+
+        <input id="userName" type="text" placeholder="Your name (optional)" />
+        <input id="userEmail" type="email" placeholder="Email (optional)" />
+
+        <div class="btn-row">
+          <button id="loginBtn" class="btn primary">Continue</button>
+          <button id="skipLoginBtn" class="btn ghost">Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY SELECTION / START -->
+    <section id="startScreen" class="section center-section hidden">
+      <div class="glass-card">
+        <h2>Choose a category</h2>
+        <p id="welcomeUser" class="muted">Signed in as —</p>
+
+        <div class="controls-grid">
+          <label>
+            Category
+            <select id="categorySelect"></select>
+          </label>
+
+          <label>
+            Questions
+            <select id="numQ">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="30" selected>30</option>
+            </select>
+          </label>
+
+          <label class="inline">
+            <input id="shuffleToggle" type="checkbox" checked /> Shuffle
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="startBtn" class="btn primary">Start Quiz</button>
+          <button id="leaderboardBtn" class="btn ghost">Leaderboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="section center-section hidden">
+      <div class="glass-card quiz-card">
+        <div class="quiz-top">
+          <div class="progress-area">
+            <div id="progressText" class="muted small">Question 1/30</div>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+          </div>
+          <div class="meta-area">
+            <div id="timerText" class="timer">30s</div>
+            <button id="themeToggle" class="btn-icon" title="Toggle theme">🌗</button>
+          </div>
+        </div>
+
+        <p id="miniWelcome" class="muted">Welcome</p>
+        <h3 id="questionText" class="question">Question appears here</h3>
+
+        <div id="optionsBox" class="options-grid"></div>
+
+        <div class="btn-row">
+          <button id="prevBtn" class="btn ghost">Prev</button>
+          <button id="nextBtn" class="btn primary">Next</button>
+        </div>
+
+        <p id="explanation" class="muted small mt-10">Explanation will appear here.</p>
+      </div>
+    </section>
+
+    <!-- RESULT / LEADERBOARD -->
+    <section id="resultScreen" class="section center-section hidden">
+      <div class="glass-card">
+        <h2>Results</h2>
+        <p class="muted">Score: <strong id="scoreText">0</strong>/<span id="totalText">0</span></p>
+        <p class="muted">XP earned: <strong id="earnedXP">0</strong></p>
+
+        <h3>Leaderboard (local)</h3>
+        <ul id="leaderboardList" class="leaderboard-list"></ul>
+
+        <div class="btn-row">
+          <button id="playAgainBtn" class="btn primary">Play Again</button>
+          <button id="clearLbBtn" class="btn ghost">Clear Leaderboard</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QUESTIONS file -->
+  <script src="questions.js"></script>
+
+  <!-- Main app script -->
+  <script src="script.js"></script>
+</body>
+</html>
